@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="17 34 300 300" role="img" aria-label="Flight">
+  <defs>
+    <linearGradient id="flight-gradient" gradientUnits="userSpaceOnUse" x1="105" y1="105" x2="255" y2="255">
+      <stop offset="0" stop-color="#ED213A"/>
+      <stop offset="1" stop-color="#93291E"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#flight-gradient)" d="M162.9 41.4L263.1 48.6Q283.0 50.0 287.2 69.5L307.8 164.5Q312.0 184.0 299.1 199.3L216.8 296.5Q191.0 327.0 187.6 287.1L184.7 253.0Q184.0 245.0 176.8 248.4L100.1 284.8Q64.0 302.0 75.7 263.8L100.7 182.6Q103.0 175.0 95.0 175.4L62.0 177.0Q22.0 179.0 48.3 148.8L129.9 55.1Q143.0 40.0 162.9 41.4Z"/>
+</svg>

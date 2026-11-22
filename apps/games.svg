@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#2f2e2a"/>
+  <g transform="translate(256 272) scale(1) translate(-256 -272)">
+    
+    <g transform="translate(-38 0) rotate(-13 256 400)">
+      <rect x="146" y="112" width="220" height="296" rx="26" fill="#e8e6df"/>
+      <path d="M50 4C78 28 96 43 96 61C96 75 86 84 73 84C64 84 57 80 53 73C54 84 58 91 66 96H34C42 91 46 84 47 73C43 80 36 84 27 84C14 84 4 75 4 61C4 43 22 28 50 4Z" fill="#2f2e2a" transform="translate(160 128) scale(.34)"/>
+      <path d="M50 4C78 28 96 43 96 61C96 75 86 84 73 84C64 84 57 80 53 73C54 84 58 91 66 96H34C42 91 46 84 47 73C43 80 36 84 27 84C14 84 4 75 4 61C4 43 22 28 50 4Z" fill="#2f2e2a" transform="translate(194 198) scale(1.24)"/>
+    </g>
+    
+    <g transform="translate(40 0) rotate(9 256 400)">
+      <rect x="146" y="112" width="220" height="296" rx="26" fill="#ffffff"/>
+      <path d="M50 90C22 68 4 52 4 31C4 15 15 5 29 5C39 5 46 11 50 19C54 11 61 5 71 5C85 5 96 15 96 31C96 52 78 68 50 90Z" fill="#d44c47" transform="translate(160 128) scale(.34)"/>
+      <path d="M50 90C22 68 4 52 4 31C4 15 15 5 29 5C39 5 46 11 50 19C54 11 61 5 71 5C85 5 96 15 96 31C96 52 78 68 50 90Z" fill="#d44c47" transform="translate(194 198) scale(1.24)"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="120 84 272 344" role="img" aria-label="Flute">
+  <!-- The original Flight Caps mark: an aircraft window framing a record dot. The app icon is app-icon.svg. -->
+  <defs>
+    <!-- The frame's four panels, lit from the top left as Notes' nib: light, mid, mid, dark (Flight's red to rust). -->
+    <linearGradient id="frame-a" gradientUnits="userSpaceOnUse" x1="150" y1="100" x2="256" y2="230">
+      <stop offset="0" stop-color="#FF4A5C"/>
+      <stop offset="1" stop-color="#ED213A"/>
+    </linearGradient>
+    <linearGradient id="frame-b" gradientUnits="userSpaceOnUse" x1="256" y1="100" x2="366" y2="230">
+      <stop offset="0" stop-color="#E5263C"/>
+      <stop offset="1" stop-color="#C42032"/>
+    </linearGradient>
+    <linearGradient id="frame-c" gradientUnits="userSpaceOnUse" x1="150" y1="256" x2="256" y2="416">
+      <stop offset="0" stop-color="#D9233A"/>
+      <stop offset="1" stop-color="#A8251F"/>
+    </linearGradient>
+    <linearGradient id="frame-d" gradientUnits="userSpaceOnUse" x1="368" y1="256" x2="256" y2="416">
+      <stop offset="0" stop-color="#9E2420"/>
+      <stop offset="1" stop-color="#6E1B14"/>
+    </linearGradient>
+    <!-- The glass: a faint warm tint, so the window is a pane and not a hole. -->
+    <linearGradient id="glass" gradientUnits="userSpaceOnUse" x1="200" y1="150" x2="312" y2="362">
+      <stop offset="0" stop-color="#FFE9EB"/>
+      <stop offset="1" stop-color="#FBD3D7"/>
+    </linearGradient>
+    <linearGradient id="dot" gradientUnits="userSpaceOnUse" x1="210" y1="210" x2="302" y2="302">
+      <stop offset="0" stop-color="#FF4A5C"/>
+      <stop offset="1" stop-color="#A8251F"/>
+    </linearGradient>
+    <clipPath id="window"><path d="M256 100a100 100 0 0 1 100 100v112a100 100 0 0 1-200 0V200a100 100 0 0 1 100-100Z"/></clipPath>
+  </defs>
+  <g>
+    <g clip-path="url(#window)">
+      <rect x="140" y="90" width="116" height="166" fill="url(#frame-a)"/>
+      <rect x="256" y="90" width="116" height="166" fill="url(#frame-b)"/>
+      <rect x="140" y="256" width="116" height="170" fill="url(#frame-c)"/>
+      <rect x="256" y="256" width="116" height="170" fill="url(#frame-d)"/>
+    </g>
+    <path fill="url(#glass)" d="M256 136a64 64 0 0 1 64 64v112a64 64 0 0 1-128 0V200a64 64 0 0 1 64-64Z"/>
+    <circle cx="256" cy="256" r="42" fill="url(#dot)"/>
+  </g>
+</svg>
