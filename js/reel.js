@@ -14,6 +14,8 @@ export function startReel(reel, quilt, { calm }) {
     reel.classList.toggle('moving', loop)
     reel.style.overflowX = calm ? 'auto' : ''
     period = 0
+    // A still quilt with an empty last cell gives it to the last tile.
+    tiles.forEach(t => { t.style.gridRow = !loop && list.length % rows && t === list.at(-1) ? '1 / -1' : '' })
     if (loop) {
       let sets = 1; while ((list.length * sets) % rows) sets++
       period = list.length * sets / rows * w
