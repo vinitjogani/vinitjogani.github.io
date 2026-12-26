@@ -26,10 +26,10 @@
   <nav aria-label="Sections">
     <a href="#top">Home</a><a href="#projects">Projects</a><a href="#story">Story</a><a href="#coverage">Coverage</a><a href="#follow">Follow</a>
   </nav>
-  <canvas id="stage" aria-hidden="true"></canvas>
-  <div id="tag" aria-hidden="true"></div>
+  <div id="dot" aria-hidden="true"></div>
+  <div id="tag" aria-hidden="true">Drag me</div>
   <main>
-    <section class="hero slide" id="top">
+    <section class="hero slide lines" id="top">
       <h1 aria-label="Hey, I’m Vinit!">Hey, I’m Vinit!</h1>
       <div class="portrait" id="portrait">
         <div class="ring"></div>
@@ -38,11 +38,8 @@
           <img class="wink" src="/wink-cut.webp" alt="" width="917" height="855">
         </div>
       </div>
-      <div class="hello">
-        <p>You just stumbled onto my digital home!</p>
-        <a class="cta" href="#projects">Lemme show you around <span aria-hidden="true">↓</span></a>
-      </div>
-      <div class="house" id="house" aria-hidden="true"></div>
+      <p class="hello">You just stumbled onto my digital home!</p>
+      <a class="cta" href="#projects">Lemme show you around <span aria-hidden="true">↓</span></a>
     </section>
 
     <section class="projects slide" id="projects">
@@ -157,7 +154,7 @@
       </div></div>
     </section>
 
-    <section class="story slide" id="story">
+    <section class="story slide lines" id="story">
       <header>
         <h2>My Story</h2>
         <p>So you wanna learn more about me, eh?</p>
@@ -168,25 +165,25 @@
         <p>At 22, I left it all to bring that same engineering caliber to an $80B industry that still ran on handshakes and fax machines.</p>
         <p>Today, I lead a large team of engineers bringing the most cutting-edge tech to diamond &amp; jewelry businesses.</p>
       </div>
-      <div class="path">
-        <h3>School</h3>
+      <div class="path school">
+        <h3 class="quiet">School</h3>
         <ol>
           <li><b>2017</b><h4>Fountainhead School <span>India</span></h4><p>International Baccalaureate (44/45)</p></li>
           <li><b>2020</b><h4>University of Toronto <span>Canada</span></h4><p>HBSc. in Computer Science, 4.0 CGPA, Dean’s List (2018–2020), College Silver Medal, Several Scholarships</p></li>
           <li><b>2023</b><h4>Georgia Tech <span>USA</span></h4><p>MSc. in Computer Science, 4.0 CGPA, Specialization in Artificial Intelligence</p></li>
         </ol>
       </div>
-      <div class="path">
-        <h3>Work</h3>
+      <div class="path work">
+        <h3 class="quiet">Work</h3>
         <ol>
           <li><b>2018</b><h4>TripAdvisor</h4><p>Software Eng, Intern</p></li>
           <li><b>2020 – 2022</b><h4>Google</h4><p>Co-invented Patented Algos, Eng Excellence Award, built AI systems to detect bad ads and advertisers</p></li>
-          <li><b>2022 – Now</b><h4>Lemon Diatech Group</h4><p>Leading ~100 engineers, expansive portfolio of tech products and services</p></li>
+          <li id="now"><b>2022 – Now</b><h4>Lemon Diatech Group</h4><p>Leading ~100 engineers, expansive portfolio of tech products and services</p></li>
         </ol>
       </div>
     </section>
 
-    <section class="coverage slide" id="coverage">
+    <section class="coverage slide lines" id="coverage">
       <header>
         <h2>Coverage</h2>
         <p>Mama you hear that? I’m on the stage!</p>
@@ -208,7 +205,7 @@
       </div>
     </section>
 
-    <section class="follow slide" id="follow">
+    <section class="follow slide lines" id="follow">
       <header><h2>Follow Me</h2><p>Into tech, diamond, or just want to chat? Let’s connect!</p></header>
       <ul>
         <li><a href="https://www.instagram.com/vinitjogani/" target="_blank" rel="noopener"><span>Instagram</span><i aria-hidden="true">↗</i></a></li>

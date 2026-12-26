@@ -1,6 +1,7 @@
 /* global gsap */
 import { startReel } from './reel.js'
 import { startFan } from './fan.js'
+import { startTour } from './tour.js'
 
 const $ = (s, el = document) => el.querySelector(s)
 const $$ = (s, el = document) => [...el.querySelectorAll(s)]
@@ -22,7 +23,8 @@ if (!calm) {
     .from('.ch', { yPercent: 130, rotation: () => gsap.utils.random(-25, 25), opacity: 0, duration: .8, stagger: .035 })
     .from('.ring', { scale: 0, duration: .8 }, .15)
     .from('.bust img', { yPercent: 105, duration: .9, ease: 'back.out(1.25)' }, .4)
-    .from('.hello > *', { y: 40, opacity: 0, duration: .6, stagger: .1 }, .8)
+    .from('.hello, .hero .cta', { y: 40, opacity: 0, duration: .6, stagger: .1 }, .8)
+    .fromTo('.hero', { '--down': 0, '--over': 0 }, { '--down': 1, '--over': 1, duration: 1.2, ease: 'power3.inOut' }, 0)
     .call(() => wink(true), null, 1.7).call(() => wink(false), null, 2.15)
 
   /* Letters hop when the pointer runs over them. */
@@ -34,7 +36,7 @@ if (!calm) {
 
 /* Each slide's pieces rise as you arrive. */
 const parts = {
-  projects: 'h2, header p, .bar', story: 'h2, header p, .say p, .path',
+  projects: 'h2, header p, .bar', story: 'h2, header p, .say p, .path li',
   coverage: 'h2, header p, .show > :not(.fan)', follow: 'h2, header p, li',
 }
 const risen = new Set()
@@ -42,6 +44,8 @@ const hide = id => { gsap.set($$(parts[id], $('#' + id)), { y: 36, opacity: 0 })
 const rise = id => {
   if (calm || !parts[id]) return
   hide(id); risen.add(id)
+  const s = $('#' + id)
+  if (s.matches('.lines')) gsap.fromTo(s, { '--down': 0, '--over': 0 }, { '--down': 1, '--over': 1, duration: 1, ease: 'power3.inOut', overwrite: true })
   gsap.to($$(parts[id], $('#' + id)), { y: 0, opacity: 1, duration: .6, stagger: .05, ease: 'power3.out', clearProps: 'transform,opacity', overwrite: true })
   if (id === 'follow') gsap.to('.peek', { yPercent: 0, duration: .9, delay: .2, ease: 'back.out(1.3)', overwrite: true })
   if (id === 'coverage') fan.open()
@@ -74,57 +78,32 @@ const scrollReveal = () => {
   Object.keys(parts).forEach(id => { if (!risen.has(id)) hide(id); io.observe($('#' + id)) })
 }
 
-/* A label that follows the pointer over the house and the photos. */
+/* A label that follows the pointer over the photos. */
 const tag = $('#tag'), finger = matchMedia('(hover: none)').matches
-const tx = gsap.quickTo(tag, 'x', { duration: .35, ease: 'power3' }), ty = gsap.quickTo(tag, 'y', { duration: .35, ease: 'power3' })
-const say = text => { if (text) tag.textContent = text; tag.classList.toggle('on', !!text && !finger) }
-if (!calm) addEventListener('pointermove', e => { tx(e.clientX); ty(e.clientY) }, { passive: true })
-$('.fan').addEventListener('pointerenter', () => say('Drag me')); $('.fan').addEventListener('pointerleave', () => say(''))
+if (!calm && !finger) {
+  const tx = gsap.quickTo(tag, 'x', { duration: .35, ease: 'power3' }), ty = gsap.quickTo(tag, 'y', { duration: .35, ease: 'power3' })
+  addEventListener('pointermove', e => { tx(e.clientX); ty(e.clientY) }, { passive: true })
+  $('.fan').addEventListener('pointerenter', () => tag.classList.add('on'))
+  $('.fan').addEventListener('pointerleave', () => tag.classList.remove('on'))
+}
 
-/* The house, and the tour through it. */
-const links = $$('nav a'), id = a => a.hash.slice(1), hero = $('.hero'), stage = $('#stage'), slides = $$('.slide')
-const light = name => links.forEach(a => a.classList.toggle('on', id(a) === name))
-import('./house.js').then(({ House }) => new House(stage, $('#house'), { calm }).load()).then(async house => {
-  let over = null
-  const hover = name => { if (name !== over) { over = name; light(name === 'house' ? null : name); house.hop(name); hero.style.cursor = name && name !== 'house' ? 'pointer' : ''; say(name && name !== 'house' ? $(`nav a[href="#${name}"]`).textContent + ' →' : '') } }
-  const home = () => !(tour?.on ? tour.busy || tour.at !== 'top' : scrollY > hero.offsetHeight / 2) && !diving
-  const pick = e => home() && !e.target.closest('a, button') ? house.roomAt(e.clientX, e.clientY) : null
-  let diving = false
-
-  // On a small screen the camera still flies into the room, then the page is there.
-  const dive = name => {
-    if (calm || name === 'top' || !home()) return $('#' + name).scrollIntoView()
-    diving = true; stage.classList.add('dive'); house.trip = { from: 'top', to: name, t: 0 }
-    gsap.timeline({ onComplete() { diving = false; stage.classList.remove('dive'); stage.style.opacity = ''; house.trip = { from: 'top', to: 'top', t: 0 } } })
-      .to(house.trip, { t: 1, duration: 1.2, ease: 'power2.inOut' })
-      .add(() => { $('#' + name).scrollIntoView({ behavior: 'instant' }); rise(name) }, 1.05)
-      .to(stage, { opacity: 0, duration: .3 }, 1.1)
-  }
-  const visit = name => { hover(null); if (tour?.on) tour.go(name); else dive(name) }
-
-  addEventListener('pointermove', e => {
-    house.look = { x: e.clientX / innerWidth - .5, y: e.clientY / innerHeight - .5 }
-    if (e.pointerType === 'mouse') hover(pick(e))
-  }, { passive: true })
-  hero.addEventListener('click', e => { const n = pick(e); if (n && n !== 'house') visit(n) })
-  document.addEventListener('click', e => {
-    const a = e.target.closest('a[href^="#"]')
-    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return
-    e.preventDefault(); visit(id(a))
-    if (!tour?.on) try { history.replaceState(null, '', a.hash) } catch { /* not allowed inside some embeds */ }
+/* The tour between slides */
+const links = $$('nav a'), id = a => a.hash.slice(1), root = document.documentElement
+const mark = at => { links.forEach(a => a.classList.toggle('on', id(a) === at)); root.dataset.at = at }
+if (!calm) {
+  tour = startTour({
+    slides: $$('.slide'), dot: $('#dot'), onSettle: mark,
+    // On the way out of the hero, Vinit ducks behind the ring first.
+    onLeave(from) { tag.classList.remove('on'); if (from !== 'top') return 0; gsap.to('.bust img', { yPercent: 105, duration: .28, ease: 'power2.in', overwrite: true }); return .24 },
+    onEnter(at) {
+      if (at !== 'top') return rise(at)
+      gsap.fromTo('.bust img', { yPercent: 105 }, { yPercent: 0, duration: .8, delay: .9, ease: 'back.out(1.25)', overwrite: true })
+    },
   })
-  links.forEach(a => a.addEventListener('pointerenter', () => { if (home()) house.hop(id(a)) }))
-  if (calm) return
-  const { startTour } = await import('./tour.js')
-  tour = startTour({ slides, house, onEnter: rise, onLeave: (from, to) => { light(to); say(''); document.documentElement.dataset.at = to }, onSettle: at => { light(at); document.documentElement.dataset.at = at } })
-  if (tour.at === 'top') house.arrive()
-  gsap.ticker.add(time => {
-    if (document.hidden) return
-    const show = tour.on ? tour.busy || tour.at === 'top' : diving || scrollY < hero.offsetHeight
-    stage.style.visibility = show ? '' : 'hidden'
-    if (show) house.render(time)
-  })
-}).catch(err => {
-  console.warn('The house needs WebGL. Showing the page without it.', err)
-  stage.remove(); $('#house').remove()
-}).finally(scrollReveal)
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]')
+  if (!a || !tour?.on || e.metaKey || e.ctrlKey || e.shiftKey) return
+  e.preventDefault(); tour.go(id(a))
+})
+scrollReveal()
