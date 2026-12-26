@@ -38,18 +38,19 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .slide > header h2 { grid-column: span 3; }
 .slide > header p { font-size: var(--lead); line-height: 1.25; font-weight: 600; padding-bottom: .3em; }
 .arrows { display: flex; gap: 8px; }
-.arrows button { width: 48px; height: 48px; border-radius: 50%; background: var(--ink); color: #fff; font-size: var(--lead); line-height: 1; transition: transform .35s var(--spring); }
-.arrows button:hover { transform: scale(1.12); }
+.round { width: 48px; height: 48px; border-radius: 50%; background: var(--ink); color: #fff; font-size: var(--lead); line-height: 1; transition: scale .35s var(--spring); }
+.round:hover { scale: 1.12; }
 
 /* Hero */
 .hero { height: 100svh; min-height: 600px; }
-.hero nav { position: absolute; z-index: 6; top: 0; left: 0; right: 0; display: flex; justify-content: center; gap: clamp(8px, 2vw, 28px); padding: 16px var(--pad); font-weight: 700; }
-.hero nav a { text-decoration: none; padding: 7px 14px; border-radius: 99px; transition: background .2s, color .2s; }
-.hero nav a:hover, .hero nav a.on { background: var(--room); color: var(--on, var(--ink)); }
-.hero nav a:nth-child(1) { --room: var(--blue); --on: #fff; }
-.hero nav a:nth-child(2) { --room: var(--red); }
-.hero nav a:nth-child(3) { --room: var(--yellow); }
-.hero nav a:nth-child(4) { --room: var(--green); }
+nav { position: absolute; z-index: 20; top: 0; left: 0; right: 0; display: flex; justify-content: center; gap: clamp(8px, 2vw, 28px); padding: 16px var(--pad); font-weight: 700; }
+nav a { text-decoration: none; padding: 7px 14px; border-radius: 99px; transition: background .2s, color .2s; }
+nav a:hover, nav a.on { background: var(--room); color: var(--on, var(--ink)); }
+nav a:nth-child(1) { --room: var(--ink); --on: #fff; }
+nav a:nth-child(2) { --room: var(--blue); --on: #fff; }
+nav a:nth-child(3) { --room: var(--red); }
+nav a:nth-child(4) { --room: var(--yellow); }
+nav a:nth-child(5) { --room: var(--green); }
 .hero h1 { position: absolute; top: clamp(70px, 9vh, 104px); left: 0; right: 0; text-align: center; white-space: nowrap; font-size: var(--hello); line-height: 1.1; }
 .hero h1 span { display: inline-block; white-space: pre; }
 .portrait { --d: min(66svh, 46vw); position: absolute; left: 50%; bottom: var(--top); width: var(--d); height: var(--d); margin-left: calc(var(--d) / -2); }
@@ -60,10 +61,25 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .winking .wink { visibility: visible; }
 .hello { position: absolute; z-index: 6; left: var(--pad); bottom: var(--top); max-width: 24vw; }
 .hello p { font-size: var(--lead); line-height: 1.25; font-weight: 600; max-width: 13em; }
-.cta { display: inline-flex; gap: .7em; margin-top: 18px; padding: 14px 22px; background: var(--ink); color: #fff; border-radius: 99px; text-decoration: none; font-weight: 700; white-space: nowrap; transition: transform .35s var(--spring); }
-.cta:hover { transform: scale(1.05); }
-.house { position: absolute; z-index: 5; right: calc(var(--pad) - 1vw); bottom: calc(var(--top) - 3svh); width: min(27vw, 58svh); aspect-ratio: .86; touch-action: pan-y; }
-.house canvas { display: block; width: 100%; height: 100%; }
+.cta { display: inline-flex; gap: .7em; margin-top: 18px; padding: 14px 22px; background: var(--ink); color: #fff; border-radius: 99px; text-decoration: none; font-weight: 700; white-space: nowrap; transition: scale .35s var(--spring); }
+.cta:hover { scale: 1.05; }
+.house { position: absolute; right: calc(var(--pad) - 1.6vw); bottom: calc(var(--top) - 4svh); width: min(31vw, 60svh); aspect-ratio: .94; pointer-events: none; }
+
+/* The house is drawn on one canvas over the whole screen, so the camera can fly into it. */
+#stage { position: absolute; z-index: 5; inset: 0; width: 100%; height: 100svh; pointer-events: none; }
+#stage.dive { position: fixed; z-index: 30; }
+#tag { position: fixed; z-index: 40; left: 18px; top: 18px; padding: 8px 16px; border-radius: 99px; background: var(--ink); color: #fff; font-weight: 700; pointer-events: none; scale: 0; transform-origin: 0 0; transition: scale .3s var(--spring); }
+#tag.on { scale: 1; }
+
+/* The tour: slides are stacked, and the camera takes you between them. */
+.tour, .tour body { height: 100%; overflow: hidden; }
+.tour .slide { position: fixed; inset: 0; z-index: 10; min-height: 0; visibility: hidden; --top: clamp(70px, 9svh, 92px); padding-bottom: clamp(28px, 6svh, 60px); }
+.tour .slide.here { visibility: visible; }
+.tour .slide.hero { z-index: 1; --top: clamp(28px, 6svh, 60px); }
+.tour .slide.projects { padding-bottom: 0; }
+.tour[data-at=projects] nav { color: #fff; }
+.tour[data-at=projects] nav a.on { background: #fff; color: var(--blue); }
+.tour:not([data-at=top]):not([data-at=projects]) nav a.on { background: var(--ink); color: #fff; }
 
 /* Projects */
 .projects { background: var(--blue); color: #fff; padding-bottom: 0; }
@@ -103,20 +119,15 @@ a.tile:hover .go { text-decoration: underline; text-decoration-thickness: 2px; t
 
 /* Coverage */
 .coverage { background: var(--yellow); }
-.show { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); padding-top: clamp(20px, 4svh, 44px); }
-.side { display: flex; flex-direction: column; gap: clamp(14px, 2.4svh, 24px); }
-.caption { min-height: 7.6em; }
-.caption h3 { font-size: var(--lead); line-height: 1.25; font-weight: 700; text-wrap: balance; }
-.caption p { margin-top: 4px; }
-.press { grid-column: span 3; position: relative; min-height: 320px; touch-action: pan-y; }
-.press > img { position: absolute; width: 100%; height: 100%; object-fit: contain; object-position: 100% 100%; }
-.press.inked > img { opacity: 0; }
-.press canvas { position: absolute; inset: 0; }
-.thumbs { margin-top: auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-.thumbs button { display: block; width: 100%; padding: 0; }
-.thumbs img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 50% 30%; transition: transform .35s var(--spring); }
-.thumbs button:hover img { transform: translateY(-4px); }
-.thumbs [aria-current] { outline: 4px solid var(--ink); outline-offset: 0; }
+.show { flex: 1; display: grid; grid-template: minmax(0, 1fr) auto / auto minmax(0, 1fr) auto; align-items: center; gap: clamp(18px, 4svh, 40px) var(--gap); padding-top: clamp(20px, 4svh, 44px); }
+.show > .round { position: relative; z-index: 1; }
+.fan { position: relative; isolation: isolate; height: 100%; touch-action: pan-y; cursor: grab; user-select: none; }
+.fan:active { cursor: grabbing; }
+.card { position: absolute; left: 50%; top: 50%; padding: 0; border-radius: 22px; overflow: hidden; background: #ffcf6b; box-shadow: 0 14px 34px #6b410033; cursor: inherit; will-change: transform; }
+.card > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; -webkit-user-drag: none; }
+.caption { grid-column: 1 / -1; text-align: center; }
+.caption h3 { font-size: var(--lead); line-height: 1.25; font-weight: 700; }
+.caption p { margin-top: 2px; }
 
 /* Follow */
 .follow { background: var(--green); }
@@ -131,12 +142,13 @@ a.tile:hover .go { text-decoration: underline; text-decoration-thickness: 2px; t
 .peek { position: absolute; right: var(--pad); bottom: 0; width: min(43vw, 70svh); height: auto; mix-blend-mode: multiply; pointer-events: none; }
 
 /* One scroll, one slide, when the screen has room for it */
-@media (min-width: 901px) and (min-height: 680px) and (min-aspect-ratio: 1/1) {
-  html { scroll-snap-type: y mandatory; }
+@media (min-width: 1080px) and (min-height: 680px) and (min-aspect-ratio: 1/1) {
+  html:not(.tour) { scroll-snap-type: y mandatory; }
   .slide { scroll-snap-align: start; height: 100svh; }
 }
-@media (min-height: 860px) and (min-width: 901px) {
-  .quilt { --rows: 2; --w: clamp(340px, 28vw, 460px); }
+@media (min-height: 895px) and (min-width: 901px) {
+  .quilt { --rows: 2; --w: clamp(340px, 28vw, 460px); min-height: 0; }
+  .bar { padding-top: 14px; padding-bottom: 14px; }
   .tile > img { --s: clamp(76px, 9svh, 140px); }
   .tile.big > img { scale: 1.3; }
 }
@@ -150,7 +162,8 @@ a.tile:hover .go { text-decoration: underline; text-decoration-thickness: 2px; t
   .portrait { --d: min(88vw, 50svh); bottom: 168px; }
   .hello { left: 20px; right: 20px; bottom: 28px; max-width: none; text-align: center; }
   .hello p { max-width: none; }
-  .house { width: min(42vw, 30svh); right: 2vw; bottom: 138px; }
+  nav a:first-child { display: none; }
+  .house { width: min(48vw, 34svh); right: 0; bottom: 124px; }
   .quilt { --rows: 2; --w: min(78vw, 340px); }
   .tile > img { --s: 96px; }
   .filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 calc(var(--pad) * -1); padding: 0 calc(var(--pad) - 14px); }
@@ -160,12 +173,11 @@ a.tile:hover .go { text-decoration: underline; text-decoration-thickness: 2px; t
   .say { grid-template-columns: 1fr 1fr; padding: 0; }
   .path { display: block; }
   .path ol { margin-top: 14px; }
-  .show { display: flex; flex-direction: column; }
-  .press { order: -1; flex: none; height: min(96vw, 56svh); }
-  .press > img { object-position: 50% 50%; }
-  .caption { min-height: 4.6em; }
-  .thumbs { grid-template-columns: repeat(8, 1fr); margin: 0; }
-  .follow ul { margin-top: 30px; padding-bottom: min(78vw, 36svh); }
+  .show { grid-template: minmax(0, 1fr) auto / auto minmax(0, 1fr) auto; }
+  .fan { grid-area: 1 / 1 / 2 / -1; margin: 0 calc(var(--pad) * -1); overflow: hidden; }
+  .fan { height: 100%; }
+  .caption { grid-area: 2 / 2; min-height: 5.4em; align-content: center; }
+  .follow ul { margin-top: 30px; padding-bottom: min(78vw, 33svh); }
   .peek { width: min(82vw, 38svh); right: 50%; transform: translateX(50%); }
 }
 @media (max-width: 600px) {
@@ -173,11 +185,7 @@ a.tile:hover .go { text-decoration: underline; text-decoration-thickness: 2px; t
   .path ol { grid-template-columns: 1fr; gap: 16px; }
   .path li { display: grid; grid-template-columns: 6.2em 1fr; column-gap: 10px; }
   .path b { grid-row: span 2; font-size: var(--text); }
-  .thumbs { gap: 5px; }
   .quilt { --rows: 1; }
-  .press { flex: 1 1 88vw; height: auto; }
-  .side .arrows { position: absolute; right: var(--pad); }
-  .caption { padding-right: 116px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

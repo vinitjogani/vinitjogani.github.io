@@ -1,0 +1,5 @@
+model/g_*
+model/b_*
+model/r_*
+model/node_modules
+model/package*.json
