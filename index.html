@@ -20,13 +20,11 @@
   <link rel="stylesheet" href="/style.css">
   <script>document.documentElement.classList.add('js')</script>
   <script src="/vendor/gsap.min.js" defer></script>
-  <script src="/vendor/ScrollTrigger.min.js" defer></script>
-  <script src="/vendor/Flip.min.js" defer></script>
   <script src="/js/main.js" type="module"></script>
 </head>
 <body>
   <main>
-    <section class="hero" id="top">
+    <section class="hero slide" id="top">
       <nav aria-label="Sections">
         <a href="#projects">Projects</a><a href="#story">Story</a><a href="#coverage">Coverage</a><a href="#follow">Follow</a>
       </nav>
@@ -42,23 +40,29 @@
         <p>You just stumbled onto my digital home!</p>
         <a class="cta" href="#projects">Lemme show you around <span aria-hidden="true">↓</span></a>
       </div>
-      <div class="gem-spot" id="gem-hero" aria-hidden="true"></div>
+      <div class="house" id="house" aria-hidden="true"></div>
     </section>
 
-    <section class="projects" id="projects">
+    <section class="projects slide" id="projects">
       <header>
-        <div><h2>I build cool stuff</h2><p>Nights &amp; weekends, just for fun.</p></div>
-        <p class="day">By day, I build AI for jewelry at <a href="https://diatech.ai" target="_blank" rel="noopener">diatech.ai</a></p>
+        <h2>I build cool stuff</h2>
+        <p>Nights &amp; weekends, just for fun. By day, I build AI for jewelry at <a href="https://diatech.ai" target="_blank" rel="noopener">diatech.ai</a></p>
       </header>
-      <div class="filters" role="group" aria-label="Filter projects"><button type="button" aria-pressed="true" data-filter="All">All</button><button type="button" aria-pressed="false" data-filter="AI">AI</button><button type="button" aria-pressed="false" data-filter="Productivity">Productivity</button><button type="button" aria-pressed="false" data-filter="Developer">Developer</button><button type="button" aria-pressed="false" data-filter="Mac">Mac</button><button type="button" aria-pressed="false" data-filter="Finance">Finance</button><button type="button" aria-pressed="false" data-filter="Life">Life</button></div>
-      <div class="quilt">
+      <div class="bar">
+        <div class="filters" role="group" aria-label="Filter projects"><button type="button" aria-pressed="true" data-filter="All">All</button><button type="button" aria-pressed="false" data-filter="AI">AI</button><button type="button" aria-pressed="false" data-filter="Productivity">Productivity</button><button type="button" aria-pressed="false" data-filter="Developer">Developer</button><button type="button" aria-pressed="false" data-filter="Mac">Mac</button><button type="button" aria-pressed="false" data-filter="Finance">Finance</button><button type="button" aria-pressed="false" data-filter="Life">Life</button></div>
+        <div class="arrows">
+          <button type="button" data-turn="-1" aria-label="Previous projects">←</button>
+          <button type="button" data-turn="1" aria-label="Next projects">→</button>
+        </div>
+      </div>
+      <div class="reel"><div class="quilt">
         <a href="https://flight.vj.ms" target="_blank" rel="noopener" class="tile" data-cat="Productivity,AI,Mac" style="--bg:#ffd7cf">
           <img src="/apps/flight.svg" alt="" width="150" height="150" loading="lazy">
           <h3>Flight</h3>
           <p><strong>Notes that understand you.</strong> A calm, Notion-style notes app with private on-device AI. Ask your notes anything, even offline.</p>
           <span class="meta"><span>Web · Mac</span><span class="go">Open ↗</span></span>
         </a>
-        <a href="https://flute.vj.ms" target="_blank" rel="noopener" class="tile" data-cat="Productivity,Mac" style="--bg:#ffb3bd">
+        <a href="https://flute.vj.ms" target="_blank" rel="noopener" class="tile" data-cat="Productivity,Mac" style="--bg:#ffdf8a">
           <img src="/apps/flute.svg" alt="" width="150" height="150" loading="lazy">
           <h3>Flute</h3>
           <p><strong>Screen recordings, made pretty.</strong> Record screen, camera and mic in one click, polish with zooms and backdrops, and export a sharp MP4.</p>
@@ -148,62 +152,51 @@
           <p><strong>Your voice, everywhere.</strong> Ultra-fast speech-to-text available in any app across Windows and Mac.</p>
           <span class="meta"><span>Mac · Windows</span><span class="go">Soon</span></span>
         </div>
-      </div>
+      </div></div>
     </section>
 
-    <section class="story" id="story">
-      <div class="track">
-        <div class="stage">
-          <header><h2>My Story</h2><p>So you wanna learn more about me, eh?</p></header>
-          <div class="gem-spot" id="gem-story" aria-hidden="true"></div>
-          <ol class="cuts">
-          <li>
-            <span class="year">2017</span>
-            <div class="what"><h3>Fountainhead School <small>India</small></h3><p>International Baccalaureate (44/45)</p></div>
-          </li>
-          <li>
-            <span class="year">2018</span>
-            <div class="what"><h3>TripAdvisor</h3><p>Software Eng, Intern</p></div>
-          </li>
-          <li>
-            <span class="year">2020</span>
-            <div class="what"><h3>University of Toronto <small>Canada</small></h3><p>HBSc. in Computer Science, 4.0 CGPA, Dean’s List (2018–2020), College Silver Medal, Several Scholarships</p></div>
-          </li>
-          <li class="long">
-            <span class="year">2020–2022</span>
-            <div class="what"><h3>Google</h3><p>Co-invented Patented Algos, Eng Excellence Award, built AI systems to detect bad ads and advertisers</p></div>
-          </li>
-          <li>
-            <span class="year">2023</span>
-            <div class="what"><h3>Georgia Tech <small>USA</small></h3><p>MSc. in Computer Science, 4.0 CGPA, Specialization in Artificial Intelligence</p></div>
-          </li>
-          <li class="long">
-            <span class="year">2022–Now</span>
-            <div class="what"><h3>Lemon Diatech Group</h3><p>Leading ~100 engineers, expansive portfolio of tech products and services</p></div>
-          </li>
-          </ol>
-        </div>
-      </div>
-      <div class="statement">
+    <section class="story slide" id="story">
+      <header>
+        <h2>My Story</h2>
+        <p>So you wanna learn more about me, eh?</p>
+      </header>
+      <div class="say">
         <p>I build awesome products to solve fascinating problems.</p>
         <p>I graduated from top schools in North America and worked at Google on critical software...</p>
-        <p class="loud">At 22, I left it all to bring that same engineering caliber to an $80B industry that still ran on handshakes and fax machines.</p>
+        <p>At 22, I left it all to bring that same engineering caliber to an $80B industry that still ran on handshakes and fax machines.</p>
         <p>Today, I lead a large team of engineers bringing the most cutting-edge tech to diamond &amp; jewelry businesses.</p>
+      </div>
+      <div class="path">
+        <h3>School</h3>
+        <ol>
+          <li><b>2017</b><h4>Fountainhead School <span>India</span></h4><p>International Baccalaureate (44/45)</p></li>
+          <li><b>2020</b><h4>University of Toronto <span>Canada</span></h4><p>HBSc. in Computer Science, 4.0 CGPA, Dean’s List (2018–2020), College Silver Medal, Several Scholarships</p></li>
+          <li><b>2023</b><h4>Georgia Tech <span>USA</span></h4><p>MSc. in Computer Science, 4.0 CGPA, Specialization in Artificial Intelligence</p></li>
+        </ol>
+      </div>
+      <div class="path">
+        <h3>Work</h3>
+        <ol>
+          <li><b>2018</b><h4>TripAdvisor</h4><p>Software Eng, Intern</p></li>
+          <li><b>2020 – 2022</b><h4>Google</h4><p>Co-invented Patented Algos, Eng Excellence Award, built AI systems to detect bad ads and advertisers</p></li>
+          <li><b>2022 – Now</b><h4>Lemon Diatech Group</h4><p>Leading ~100 engineers, expansive portfolio of tech products and services</p></li>
+        </ol>
       </div>
     </section>
 
-    <section class="coverage" id="coverage">
-      <div class="words">
+    <section class="coverage slide" id="coverage">
+      <header>
         <h2>Coverage</h2>
         <p>Mama you hear that? I’m on the stage!</p>
-        <div class="caption" aria-live="polite"><h3>Lab-Grown Diamond Symposium</h3><p>DMCC, Dubai</p></div>
-        <div class="arrows">
-          <button type="button" data-step="-1" aria-label="Previous photo">←</button>
-          <button type="button" data-step="1" aria-label="Next photo">→</button>
-        </div>
-      </div>
-      <div class="press" id="press"><img src="/coverage/lgd26.webp" alt="Lab-Grown Diamond Symposium" loading="lazy"></div>
-      <ul class="thumbs">
+      </header>
+      <div class="show">
+        <div class="side">
+          <div class="caption" aria-live="polite"><h3>Lab-Grown Diamond Symposium</h3><p>DMCC, Dubai</p></div>
+          <div class="arrows">
+            <button type="button" data-step="-1" aria-label="Previous photo">←</button>
+            <button type="button" data-step="1" aria-label="Next photo">→</button>
+          </div>
+          <ul class="thumbs">
           <li><button type="button" data-title="Lab-Grown Diamond Symposium" data-place="DMCC, Dubai" aria-current="true"><img src="/coverage/lgd26.webp" alt="Lab-Grown Diamond Symposium, DMCC, Dubai" width="1435" height="1536" loading="lazy"></button></li>
           <li><button type="button" data-title="GITEX · Bharat Tech Pavilion" data-place="Dubai"><img src="/coverage/gitex.webp" alt="GITEX · Bharat Tech Pavilion, Dubai" width="1978" height="1536" loading="lazy"></button></li>
           <li><button type="button" data-title="Dubai Diamond Conference" data-place="Dubai · 2025"><img src="/coverage/ddc25.webp" alt="Dubai Diamond Conference, Dubai · 2025" width="800" height="1066" loading="lazy"></button></li>
@@ -213,9 +206,12 @@
           <li><button type="button" data-title="The New Jeweller" data-place="IIJS, Mumbai"><img src="/coverage/iijs.webp" alt="The New Jeweller, IIJS, Mumbai" width="1600" height="1064" loading="lazy"></button></li>
           <li><button type="button" data-title="Bharat Diamond Bourse" data-place="Mumbai"><img src="/coverage/bdb.webp" alt="Bharat Diamond Bourse, Mumbai" width="1080" height="1144" loading="lazy"></button></li>
       </ul>
+        </div>
+        <div class="press" id="press"><img src="/coverage/lgd26.webp" alt="Lab-Grown Diamond Symposium" loading="lazy"></div>
+      </div>
     </section>
 
-    <section class="follow" id="follow">
+    <section class="follow slide" id="follow">
       <header><h2>Follow Me</h2><p>Into tech, diamond, or just want to chat? Let’s connect!</p></header>
       <ul>
         <li><a href="https://www.instagram.com/vinitjogani/" target="_blank" rel="noopener"><span>Instagram</span><i aria-hidden="true">↗</i></a></li>

@@ -16,11 +16,12 @@ export async function startPress(host, images, field) {
   const sheet = (img, w, h, ratio) => {
     const k = Math.min(w / img.naturalWidth, h / img.naturalHeight)
     const iw = img.naturalWidth * k, ih = img.naturalHeight * k
-    const x = getComputedStyle(host.querySelector('img')).objectPosition.startsWith('100') ? w - iw : (w - iw) / 2
+    const corner = getComputedStyle(host.querySelector('img')).objectPosition.startsWith('100')
+    const x = corner ? w - iw : (w - iw) / 2, y = corner ? h - ih : (h - ih) / 2
     const make = (cw, ch, s) => {
       const c = document.createElement('canvas'); c.width = cw; c.height = ch
       const g = c.getContext('2d'); g.scale(...s); g.imageSmoothingQuality = 'high'
-      g.drawImage(img, x, (h - ih) / 2, iw, ih)
+      g.drawImage(img, x, y, iw, ih)
       return [c, g]
     }
     const [full] = make(w * ratio, h * ratio, [ratio, ratio])
