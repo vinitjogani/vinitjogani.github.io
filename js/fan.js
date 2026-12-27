@@ -2,7 +2,8 @@
 const $$ = (s, el) => [...el.querySelectorAll(s)]
 
 // Black dots on yellow stock, sized by how dark the photo is there.
-function print(img, w, h) {
+// Returned as an image, not a canvas: a canvas is its own layer, which the browser blends and masks on every frame.
+async function print(img, w, h) {
   const cell = 7, cols = Math.ceil(w / cell), rows = Math.ceil(h / cell), k = Math.max(cols / img.naturalWidth, rows / img.naturalHeight)
   const small = new OffscreenCanvas(cols, rows).getContext('2d')
   small.imageSmoothingQuality = 'high'
@@ -15,8 +16,11 @@ function print(img, w, h) {
     const x = (i % cols + .5) * cell, y = (Math.floor(i / cols) + .5) * cell, r = Math.sqrt(1 - lum) * cell * .66
     g.moveTo(x + r, y); g.arc(x, y, r, 0, 7)
   }
-  g.fill(); c.setAttribute('aria-hidden', 'true')
-  return c
+  g.fill()
+  const url = URL.createObjectURL(await new Promise(r => c.toBlob(r))), out = new Image()
+  out.alt = ''; out.src = url
+  await out.decode(); URL.revokeObjectURL(url)
+  return out
 }
 
 export function startFan(root, { calm }) {
@@ -31,8 +35,13 @@ export function startFan(root, { calm }) {
     c.style.transform = `translate(-50%,-50%) translate(${s * (near * W * .5 + far * W * .32)}px,${a * a * W * .022}px) rotate(${d * 5.5}deg) scale(${Math.max(.4, 1 - a * .13)})`
     c.style.zIndex = 100 - Math.round(a * 10)
     c.style.opacity = Math.min(1, Math.max(0, 3.5 - a) * 2)
+    c.style.visibility = a < 3.5 ? '' : 'hidden'
     c.style.pointerEvents = a > 3 ? 'none' : ''
-    if (c.print) c.print.style.opacity = Math.min(1, a * 1.6)
+    // Only draw the photo and its print together while one turns into the other.
+    if (c.print) {
+      const ink = Math.min(1, a * 1.6)
+      c.print.style.opacity = ink; c.print.style.display = ink > .01 ? '' : 'none'; c.photo.style.opacity = ink < 1 ? 1 : 0
+    }
   })
 
   const lay = () => {
@@ -79,19 +88,29 @@ export function startFan(root, { calm }) {
   new ResizeObserver(lay).observe(fan)
   lay(); say()
 
-  // Photos load and print shortly before the section is needed.
+  // Photos load and print before the section is needed: one at a time, in quiet moments.
+  let started = false
+  const quiet = () => new Promise(r => window.requestIdleCallback ? requestIdleCallback(r, { timeout: 400 }) : setTimeout(r, 60))
+  const prepare = async () => {
+    if (started) return
+    started = true
+    cards.forEach(c => { c.querySelector('img').loading = 'eager' })
+    // The middle one first, then outwards.
+    for (const c of [...cards].sort((a, b) => Math.min(cards.indexOf(a), n - cards.indexOf(a)) - Math.min(cards.indexOf(b), n - cards.indexOf(b)))) {
+      const img = c.querySelector('img')
+      try { await img.decode(); await quiet(); c.print = await print(img, Math.max(160, c.offsetWidth), Math.max(160, c.offsetHeight)); c.photo = img; c.append(c.print); arrange() } catch (err) { console.warn('Showing a plain photo.', err) }
+    }
+  }
   const io = new IntersectionObserver(e => {
     if (!e.some(x => x.isIntersecting)) return
     io.disconnect()
-    cards.forEach(async c => {
-      const img = c.querySelector('img'); img.loading = 'eager'
-      try { await img.decode(); c.print = print(img, Math.max(160, c.offsetWidth), Math.max(160, c.offsetHeight)); c.append(c.print); arrange() } catch (err) { console.warn('Showing a plain photo.', err) }
-    })
+    // In the tour every slide counts as in view, so let the opening headline finish first.
+    setTimeout(prepare, document.documentElement.classList.contains('tour') ? 2300 : 0)
   }, { rootMargin: '1200px' })
   io.observe(fan)
   return {
     step,
     // Riffle in from a few photos back.
-    open() { if (!calm) gsap.fromTo(state, { pos: at - 3 }, { pos: at, duration: 1.3, ease: 'back.out(1.4)', overwrite: true, onUpdate: arrange }) },
+    open() { prepare(); if (!calm) gsap.fromTo(state, { pos: at - 3 }, { pos: at, duration: 1.3, ease: 'back.out(1.4)', overwrite: true, onUpdate: arrange }) },
   }
 }

@@ -29,8 +29,12 @@ export function startReel(reel, quilt, { calm }) {
     } else { pos = push = 0; quilt.style.transform = '' }
   }
 
+  // Off screen, or behind another slide of the tour, it stands still and costs nothing.
+  let near = true
+  new IntersectionObserver(es => { near = es.at(-1).isIntersecting }).observe(reel)
+  const slide = reel.closest('.slide'), tour = document.documentElement.classList
   gsap.ticker.add((_, ms) => {
-    if (!period || document.hidden) return
+    if (!period || document.hidden || !near || (tour.contains('tour') && !slide.classList.contains('here'))) return
     const dt = Math.min(ms, 50) / 1000
     if (!drag) {
       rest = Math.max(0, rest - dt)
