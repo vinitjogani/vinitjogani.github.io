@@ -41,8 +41,14 @@ const parts = {
 }
 const risen = new Set()
 const hide = id => { gsap.set($$(parts[id], $('#' + id)), { y: 36, opacity: 0 }); if (id === 'follow') gsap.set('.peek', { yPercent: 100 }) }
-const rise = id => {
+const rise = (id, covered) => {
   if (calm || !parts[id]) return
+  // The dot uncovers My Story, so it is already in place underneath.
+  if (id === 'story' && covered) {
+    const s = $('#story'), all = $$(parts.story, s)
+    risen.add(id); gsap.killTweensOf([s, ...all]); gsap.set(all, { clearProps: 'transform,opacity' }); gsap.set(s, { '--down': 1, '--over': 1 })
+    return
+  }
   hide(id); risen.add(id)
   const s = $('#' + id)
   if (s.matches('.lines')) gsap.fromTo(s, { '--down': 0, '--over': 0 }, { '--down': 1, '--over': 1, duration: 1, ease: 'power3.inOut', overwrite: true })
@@ -95,8 +101,8 @@ if (!calm) {
     slides: $$('.slide'), dot: $('#dot'), onSettle: mark,
     // On the way out of the hero, Vinit ducks behind the ring first.
     onLeave(from) { tag.classList.remove('on'); if (from !== 'top') return 0; gsap.to('.bust img', { yPercent: 105, duration: .28, ease: 'power2.in', overwrite: true }); return .24 },
-    onEnter(at) {
-      if (at !== 'top') return rise(at)
+    onEnter(at, covered) {
+      if (at !== 'top') return rise(at, covered)
       gsap.fromTo('.bust img', { yPercent: 105 }, { yPercent: 0, duration: .8, delay: .9, ease: 'back.out(1.25)', overwrite: true })
     },
   })

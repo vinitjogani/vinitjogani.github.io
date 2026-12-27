@@ -1,5 +1,5 @@
-// The tour: one scroll, one slide. A dot grows out of the slide you are on until its colour fills the screen,
-// then the next slide appears. Used when the screen fits whole slides; otherwise the page just scrolls.
+// The tour: one scroll, one slide. A dot in the next slide's colour grows until it fills the screen.
+// Coloured slides then fade in on it; on white ones it shrinks to its resting place, uncovering the slide. Used when the screen fits whole slides; otherwise the page just scrolls.
 export const fits = matchMedia('(min-width: 1080px) and (min-height: 680px) and (min-aspect-ratio: 1/1)')
 
 // Coloured slides fill with their colour. White ones have a place where the dot lives.
@@ -28,23 +28,19 @@ export function startTour({ slides, dot, onEnter, onLeave, onSettle }) {
     busy = true
     const a = ids[at], b = ids[i], A = LOOK[a], B = LOOK[b], down = i > at
     if (push) try { history.pushState(null, '', i ? '#' + b : location.pathname + location.search) } catch { /* not allowed inside some embeds */ }
-    const c = { x: innerWidth / 2, y: down ? innerHeight : 0, r: 0 }
+    const c = { x: innerWidth / 2, y: down ? innerHeight : 0, r: 0, end: 0 }
     const draw = () => { dot.style.clipPath = `circle(${c.r}px at ${c.x}px ${c.y}px)` }
-    const tl = gsap.timeline({ onComplete() { gsap.set(dot, { visibility: 'hidden', opacity: 1 }); busy = false; onSettle(b) } })
-    const wait = onLeave(a, b) || 0
-    if (A.home || !B.home) {
-      // Grow: out of its resting place, or up from the edge you are heading for.
-      tl.add(() => { if (A.home) Object.assign(c, rest(a)); draw(); gsap.set(dot, { visibility: 'visible', opacity: 1, backgroundColor: A.home ? A.color : B.color }) }, wait)
-        .to(dot, { backgroundColor: B.color, duration: .45, ease: 'none' }, wait + .01)
-        .to(c, { r: () => reach(c.x, c.y), duration: .75, ease: 'power3.in', onUpdate: draw }, wait + .01)
-    } else {
-      // Already a full colour: let the content sink into it.
-      tl.add(() => { c.r = 9999; draw(); gsap.set(dot, { visibility: 'visible', opacity: 0, backgroundColor: A.color }) }).to(dot, { opacity: 1, duration: .22 }, .01)
-    }
-    tl.add(() => { show(i); onEnter(b) })
-    if (B.home) tl.add(() => { Object.assign(c, rest(b)); c.end = c.r; c.r = reach(c.x, c.y); draw()
-      gsap.to(c, { r: c.end, duration: .95, ease: 'expo.inOut', onUpdate: draw }); gsap.to(dot, { backgroundColor: B.color, duration: .7 }) }).to({}, { duration: 1 })
-    else tl.to(dot, { opacity: 0, duration: .25 })
+    const tl = gsap.timeline({ onComplete() { gsap.set(dot, { visibility: 'hidden', opacity: 1 }); busy = false } })
+    // Grow: out of its resting place, or in from the edge you are heading for.
+    tl.add(() => { if (A.home) { const { x, y } = rest(a); Object.assign(c, { x, y }) } draw(); gsap.set(dot, { visibility: 'visible', opacity: 1, backgroundColor: B.color }) }, onLeave(a, b) || 0)
+      .to(c, { r: () => reach(c.x, c.y), duration: .65, ease: 'power3.in', onUpdate: draw }, '>.01')
+      .add(() => {
+        show(i); onEnter(b, true)
+        // Measure only now, with the slide laid out and still.
+        if (B.home) { const { x, y, r } = rest(b); Object.assign(c, { x, y, r: reach(x, y), end: r }); draw() }
+      })
+    if (B.home) tl.to(c, { r: () => c.end, duration: .85, ease: 'power2.inOut', onUpdate: draw }, '>.01')
+    else tl.to(dot, { opacity: 0, duration: .25 }, '>.01')
   }
   const index = hash => Math.max(0, ids.indexOf(hash.slice(1)))
 
